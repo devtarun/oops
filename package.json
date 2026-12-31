@@ -1,0 +1,13 @@
+{
+  "name": "oops-undo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Undo for any folder, whoever changed it: you, a script or an AI agent.",
+  "license": "MIT",
+  "repository": "github:devtarun/oops",
+  "type": "module",
+  "bin": { "oops": "bin/oops.js" },
+  "files": ["bin", "lib"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}
