@@ -38,10 +38,16 @@ It asks before changing anything; `-y` skips the question. If a whole folder is 
 
 ## Starting at login
 
-On Windows, `oops on` adds oops to your startup apps, so watching resumes after a restart. It appears in Task Manager
-under Startup apps. `oops autostart off` removes it, and so does `oops off` for the last folder.
+`oops on` also makes oops start when you log in, so watching resumes after a restart. `oops autostart off` stops that,
+and so does `oops off` for the last folder. What it adds:
 
-If you move this folder or your Node installation, run `oops on` again in any protected folder to update the entry.
+- **Windows:** an entry in Task Manager, under Startup apps
+- **macOS:** `~/Library/LaunchAgents/com.github.devtarun.oops.plist`. macOS may ask whether `node` can use your Desktop,
+  Documents or Downloads folder. If you protect a project there, allow it, or changes can't be saved
+- **Linux:** a systemd user service, `~/.config/systemd/user/oops.service`. Without systemd, run any `oops` command after
+  a restart instead
+
+If you move this folder or your Node installation, the next `oops` command after a restart repairs the entry.
 
 ## What it promises
 
@@ -66,8 +72,6 @@ It keeps every snapshot for a day, then one an hour for a week, then one a day f
 - It is not a backup: snapshots are on the same disk.
 - Changes made within a second or two of each other are saved as one, and a file that is created and deleted
   within that time is never saved.
-- On Mac and Linux it doesn't start at login: after a restart, watching resumes when you next run any `oops`
-  command.
 - A database that is in use may be saved mid-write.
 
 ## Development

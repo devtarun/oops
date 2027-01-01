@@ -23,4 +23,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
+      # Gives the runner's user a systemd session, as logging in would.
+      - if: runner.os == 'Linux'
+        run: sudo loginctl enable-linger "$USER"
       - run: npm test
