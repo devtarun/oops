@@ -1,5 +1,7 @@
 # oops
 
+[![Tests](https://github.com/devtarun/oops/actions/workflows/test.yml/badge.svg)](https://github.com/devtarun/oops/actions/workflows/test.yml)
+
 Undo for any folder, whoever changed it: you, a script or an AI agent.
 
 It saves a snapshot about 1.5 seconds after files stop changing. It doesn't need git, and never touches your
@@ -11,7 +13,7 @@ git history. Snapshots stay on your computer.
 
 ## Install
 
-Needs Node 22 or newer. There are no dependencies.
+Needs Node 22 or newer, on Windows, macOS or Linux. There are no dependencies.
 
     git clone https://github.com/devtarun/oops.git
     cd oops
@@ -67,7 +69,6 @@ It keeps every snapshot for a day, then one an hour for a week, then one a day f
 - On Mac and Linux it doesn't start at login: after a restart, watching resumes when you next run any `oops`
   command.
 - A database that is in use may be saved mid-write.
-- Tested on Windows only so far.
 
 ## Development
 
