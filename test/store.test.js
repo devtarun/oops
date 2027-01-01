@@ -261,6 +261,19 @@ test('a damaged file list is set aside, and saving carries on', () => {
   assert.deepEqual(fresh.ids().map((id) => fresh.read(fresh.load(id).files.f0).toString()), ['one', 'after the damage']);
 });
 
+test('restores permissions', { skip: process.platform === 'win32' }, () => {
+  put('run.sh', '#!/bin/sh\n');
+  fs.chmodSync(at('run.sh'), 0o755);
+  const snap = store.snapshot('start').snap;
+  fs.chmodSync(at('run.sh'), 0o644);
+  assert.equal(store.snapshot('change').changed, true);
+  store.restore(snap);
+  assert.equal(fs.statSync(at('run.sh')).mode & 0o777, 0o755);
+  fs.rmSync(at('run.sh'));
+  store.restore(snap);
+  assert.equal(fs.statSync(at('run.sh')).mode & 0o777, 0o755);
+});
+
 test('contents already saved are not stored again', () => {
   put('a', 'x'.repeat(100));
   const snap = store.snapshot('start').snap;

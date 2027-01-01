@@ -70,6 +70,14 @@ test('the whole story', async () => {
   fs.writeFileSync(file('later.txt'), 'x');
   await until('a save after the folder came back', () => store.ids().length > saved);
 
+  // Edits inside folders made after watching began.
+  fs.mkdirSync(file('new/deeper'), { recursive: true });
+  fs.writeFileSync(file('new/deeper/f.txt'), '1');
+  await until('a save of a new folder', () => store.latest().files['new/deeper/f.txt']);
+  const hash = store.latest().files['new/deeper/f.txt'][0];
+  fs.writeFileSync(file('new/deeper/f.txt'), '22');
+  await until('a save inside a new folder', () => store.latest().files['new/deeper/f.txt'][0] !== hash);
+
   // A killed watcher is noticed, and restarted.
   process.kill((await ask('ping')).pid);
   await sleep(500);
