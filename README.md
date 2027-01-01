@@ -4,6 +4,8 @@
 
 Undo for any folder, whoever changed it: you, a script or an AI agent.
 
+<img src="docs/demo.gif" width="640" alt="Terminal: rm -rf deletes src and .env from a project, then oops undo brings all four files back.">
+
 It saves a snapshot about 1.5 seconds after files stop changing. It doesn't need git, and never touches your
 git history. Snapshots stay on your computer.
 
@@ -81,6 +83,7 @@ It keeps every snapshot for a day, then one an hour for a week, then one a day f
 `lib/store.js` holds snapshots and restoring, `lib/daemon.js` the background watcher,
 `lib/autostart.js` starting at login, and `lib/cli.js` the commands.
 Set `OOPS_HOME` to keep a trial apart from your real history, and `OOPS_DEBUG=1` for full errors.
+`python docs/make-demo.py` remakes the GIF from a real run.
 
 ## License
 
